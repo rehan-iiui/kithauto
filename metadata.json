@@ -1,0 +1,10 @@
+{
+  "name": "Remix Kith",
+  "description": "End-to-end encrypted private messaging and voice calling with Google and email sign-in, searchable names, encrypted media attachments, and background push notifications.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-pine-950: #08231E;
+  --color-pine-900: #0F3D34;
+  --color-pine-800: #164F44;
+  --color-pine-700: #1D6456;
+  --color-pine-600: #287D6C;
+  --color-pine-500: #3D9482;
+  --color-pine-400: #5FA08E;
+  --color-pine-300: #8FC0B2;
+  --color-pine-200: #C2DDD5;
+  --color-pine-100: #E3F0EC;
+  --color-pine-50: #F2F7F5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.chat-wallpaper {
+  background-color: #EEF1ED;
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(15, 61, 52, 0.035) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 6px 6px, rgba(15, 61, 52, 0.025) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.dark .chat-wallpaper {
+  background-color: #0D1512;
+  background-image:
+    radial-gradient(circle at 24px 24px, rgba(95, 160, 142, 0.05) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 6px 6px, rgba(95, 160, 142, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(17, 25, 23, 0.14);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(236, 241, 239, 0.16);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 25, 23, 0.25);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 241, 239, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.25rem, env(safe-area-inset-top));
+}
